@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameForge Hub RPG</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Press Start 2P', monospace;
+}
+
+body{
+    background:#070b10;
+    color:white;
+}
+
+/* HEADER */
+header{
+    background:#0f172a;
+    padding:12px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:3px solid #66c0f4;
+}
+
+.logo{
+    color:#66c0f4;
+    font-size:12px;
+}
+
+.slogan{
+    font-size:8px;
+    opacity:0.7;
+    margin-top:4px;
+}
+
+/* NAV RPG */
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:12px;
+    font-size:9px;
+    cursor:pointer;
+    padding:6px;
+    border:1px solid transparent;
+}
+
+nav a:hover{
+    border:1px solid #66c0f4;
+    color:#66c0f4;
+}
+
+/* SECTIONS */
+section{
+    display:none;
+    padding:25px 5%;
+}
+
+.active{
+    display:block;
+}
+
+/* HOME MAP */
+.world{
+    text-align:center;
+    padding:60px 20px;
+    background:
+    linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+    url("https://images.unsplash.com/photo-1511512578047-dfb367046420");
+    background-size:cover;
+    border-bottom:3px solid #66c0f4;
+}
+
+.world h1{
+    color:#66c0f4;
+    font-size:16px;
+}
+
+.world p{
+    font-size:9px;
+    margin-top:15px;
+    opacity:0.8;
+}
+
+/* ZONES CLICKABLE */
+.map{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+.zone{
+    background:#0f172a;
+    border:2px solid #1f2937;
+    padding:15px;
+    cursor:pointer;
+    transition:0.2s;
+    text-align:center;
+}
+
+.zone:hover{
+    border-color:#66c0f4;
+    transform:scale(1.03);
+}
+
+/* SHOP */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:#0f172a;
+    border:2px solid #1f2937;
+    padding:10px;
+}
+
+.card img{
+    width:100%;
+    height:120px;
+    object-fit:cover;
+}
+
+.price{
+    color:#66c0f4;
+    font-size:9px;
+    margin:8px 0;
+}
+
+button{
+    width:100%;
+    padding:8px;
+    background:#66c0f4;
+    border:none;
+    cursor:pointer;
+    font-size:9px;
+}
+
+/* INVENTORY */
+.item{
+    background:#0f172a;
+    border:2px solid #1f2937;
+    padding:10px;
+    margin:10px 0;
+    display:flex;
+    justify-content:space-between;
+}
+
+/* LOGIN */
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    background:#020617;
+    border:2px solid #1f2937;
+    color:white;
+    font-size:9px;
+}
+
+/* INFO BOX */
+.box{
+    background:#0f172a;
+    border:2px solid #66c0f4;
+    padding:15px;
+    margin-top:10px;
+}
+
+.small{
+    font-size:8px;
+    opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<div class="logo">🎮 GAMEFORGE HUB</div>
+<div class="slogan">Milhares de jogos e produtos gaming num só lugar</div>
+</div>
+
+<nav>
+<a onclick="show('home')">🏰 Cidade</a>
+<a onclick="show('shop')">🛒 Loja</a>
+<a onclick="show('cart')">🎒 Inventário</a>
+<a onclick="show('login')">🔮 Save</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+<div class="world">
+<h1>PIXEL REALM</h1>
+<p>Escolhe uma zona do mundo GameForge</p>
+</div>
+
+<div class="map">
+<div class="zone" onclick="show('shop')">🛒 Entrar na Loja dos Mercadores</div>
+<div class="zone" onclick="show('cart')">🎒 Ver Inventário do Jogador</div>
+<div class="zone" onclick="show('login')">🔮 Ir ao Templo de Save</div>
+</div>
+
+<div class="box">
+<h3>📜 Missão Atual</h3>
+<p class="small">Explora a loja, compra um item e guarda o teu progresso.</p>
+</div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+<h2>🛒 Loja dos Mercadores</h2>
+<p class="small">Compra armas, aventuras e mundos digitais.</p>
+
+<div id="list" class="grid"></div>
+</section>
+
+<!-- CART -->
+<section id="cart">
+<h2>🎒 Inventário do Jogador</h2>
+<p class="small">Os teus itens guardados aparecem aqui.</p>
+
+<div id="cartList"></div>
+<h3 id="total"></h3>
+
+<div class="box">
+<h3>⚔️ Ação</h3>
+<button onclick="checkout()">Usar Altar (Checkout)</button>
+</div>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+<h2>🔮 Templo de Save</h2>
+<p class="small">Guarda o teu progresso no mundo GameForge.</p>
+
+<input id="u" placeholder="Nome do jogador">
+<input id="p" type="password" placeholder="Código de save">
+<button onclick="login()">Salvar progresso</button>
+
+<p id="msg"></p>
+</section>
+
+<script>
+
+let games=[
+{
+id:1,
+name:"Pixel Knight",
+price:29,
+img:"https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg",
+desc:"Um guerreiro pixel em busca de glória."
+},
+{
+id:2,
+name:"Dungeon Saga",
+price:39,
+img:"https://cdn.akamai.steamstatic.com/steam/apps/292030/header.jpg",
+desc:"Explora masmorras perigosas e cheias de loot."
+},
+{
+id:3,
+name:"Space Pixel Wars",
+price:19,
+img:"https://cdn.akamai.steamstatic.com/steam/apps/570/header.jpg",
+desc:"Conquista galáxias em estilo retro."
+}
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+/* NAV */
+function show(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+
+if(id==="shop") renderShop();
+if(id==="cart") renderCart();
+}
+
+/* SHOP */
+function renderShop(){
+let box=document.getElementById("list");
+box.innerHTML="";
+
+games.forEach(g=>{
+box.innerHTML+=`
+<div class="card">
+<img src="${g.img}">
+<h3 onclick="details(${g.id})">${g.name}</h3>
+<p class="price">${g.price} gold</p>
+<button onclick="add(${g.id})">Comprar</button>
+</div>`;
+});
+}
+
+/* DETAILS */
+function details(id){
+let g=games.find(x=>x.id===id);
+
+alert(`${g.name}\n\n${g.desc}\n\nPreço: ${g.price} gold`);
+}
+
+/* ADD */
+function add(id){
+let g=games.find(x=>x.id===id);
+cart.push(g);
+localStorage.setItem("cart",JSON.stringify(cart));
+alert("Item adicionado!");
+}
+
+/* CART */
+function renderCart(){
+let box=document.getElementById("cartList");
+box.innerHTML="";
+let t=0;
+
+if(cart.length===0){
+box.innerHTML="<p class='small'>Inventário vazio...</p>";
+}
+
+cart.forEach(c=>{
+t+=c.price;
+box.innerHTML+=`
+<div class="item">
+<span>${c.name}</span>
+<span>${c.price}g</span>
+</div>`;
+});
+
+document.getElementById("total").innerText="Total gold: "+t;
+}
+
+/* CHECKOUT */
+function checkout(){
+if(cart.length===0)return alert("Nada para usar!");
+alert("Altar ativado! Itens consumidos.");
+cart=[];
+localStorage.removeItem("cart");
+renderCart();
+}
+
+/* LOGIN */
+function login(){
+let u=document.getElementById("u").value;
+let p=document.getElementById("p").value;
+
+if(u&&p){
+localStorage.setItem("user",u);
+document.getElementById("msg").innerText="Progresso salvo para "+u;
+}else{
+document.getElementById("msg").innerText="Erro no save!";
+}
+}
+
+/* INIT */
+renderShop();
+
+</script>
+
+</body>
+</html>
